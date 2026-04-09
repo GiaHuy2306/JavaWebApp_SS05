@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main-layout}">
+<head>
+    <title>Thực đơn ưu đãi</title>
+    <style>
+        .dish-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        .hot-deal { color: white; background-color: red; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: bold; margin-left: 10px; }
+        .old-price { text-decoration: line-through; color: #888; }
+        .new-price { color: green; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h2>Thực đơn ưu đãi hôm nay</h2>
+    <hr>
+
+    <div th:if="${#lists.isEmpty(dishes)}">
+        <h4 style="color: #ff9800;">Hiện chưa có chương trình ưu đãi, quý khách vui lòng quay lại sau!</h4>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(dishes)}">
+        <div th:each="dish : ${dishes}" class="dish-card">
+
+            <h3>
+                <span th:text="${dish.name}">Tên món</span>
+                <span th:if="${dish.discountPercent > 20}" class="hot-deal">HOT DEAL</span>
+            </h3>
+
+            <p>Giá gốc:
+                <span class="old-price" th:text="${#numbers.formatDecimal(dish.originalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></span>
+                (Giảm <span th:text="${dish.discountPercent}"></span>%)
+            </p>
+
+            <p>Giá ưu đãi:
+                <span class="new-price"
+                      th:text="${#numbers.formatDecimal(dish.originalPrice * (100 - dish.discountPercent) / 100, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                    </span>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
