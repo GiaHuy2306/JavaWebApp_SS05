@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"
+      xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout/main-layout}"
+>
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<div layout:fragment="content" class="container mt-5">
+
+    <h2 class="text-center mb-4">Danh sách món ăn</h2>
+
+    <div th:if="${dishList == null or #lists.isEmpty(dishList)}"
+         class="alert alert-warning text-center">
+        Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger">
+        <p th:text="${error}"></p>
+    </div>
+
+    <div class="card shadow" th:unless="${dishList == null or #lists.isEmpty(dishList)}">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Tên món</th>
+                    <th>Giá</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                    <td>Detail</td>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="dish : ${dishList}">
+                    <td th:text="${dish.dishId}"></td>
+                    <td th:text="${dish.dishName}"></td>
+
+                    <td th:text="${#numbers.formatDecimal(dish.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+
+                    <td>
+                        <span th:if="${dish.isAvailable}"
+                              class="badge bg-success">
+                            Còn hàng
+                        </span>
+
+                        <span th:unless="${dish.isAvailable}"
+                              class="badge bg-danger">
+                            Hết hàng
+                        </span>
+                    </td>
+                    <td>
+                        <a th:href="@{|/bai3/edit/${dish.dishId}|}"
+                           class="btn btn-warning btn-sm">
+                            Sửa
+                        </a>
+                    </td>
+
+                    <td>
+                        <a th:href="@{|/bai4/dish/${dish.dishId}|}"
+                           class="btn btn-info btn-sm">
+                            Xem
+                        </a>
+                    </td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

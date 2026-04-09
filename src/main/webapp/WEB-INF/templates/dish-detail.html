@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+
+<head>
+    <title>Chi tiết món ăn</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h3 class="mb-4">Chi tiết món ăn</h3>
+
+            <p><b>ID:</b> <span th:text="${dish.dishId}"></span></p>
+            <p><b>Tên:</b> <span th:text="${dish.dishName}"></span></p>
+            <p><b>Giá:</b> <span th:text="${dish.price} + ' đ'"></span></p>
+
+            <p>
+                <b>Trạng thái:</b>
+                <span th:if="${dish.available}" class="text-success">
+                    Còn hàng
+                </span>
+                <span th:unless="${dish.available}" class="text-danger">
+                    Hết hàng
+                </span>
+            </p>
+
+            <a href="/bai2/dishes" class="btn btn-secondary mt-3">
+                Quay lại
+            </a>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
